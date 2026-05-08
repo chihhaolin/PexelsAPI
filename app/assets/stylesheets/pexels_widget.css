@@ -1,0 +1,120 @@
+.pexels-widget {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2937;
+}
+
+.pexels-widget h1 {
+  margin: 0 0 0.5rem;
+}
+
+.pexels-tagline {
+  color: #555;
+  margin: 0 0 1.5rem;
+}
+
+.pexels-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.pexels-form label {
+  font-weight: 600;
+}
+
+.pexels-form input[type="text"] {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.55rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+}
+
+.pexels-form input[type="text"]:focus {
+  outline: 2px solid #05a081;
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.pexels-form input[type="submit"] {
+  padding: 0.55rem 1.1rem;
+  background: #05a081;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pexels-form input[type="submit"]:hover {
+  background: #048a6f;
+}
+
+.pexels-error {
+  padding: 0.85rem 1rem;
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  color: #7f1d1d;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.pexels-empty,
+.pexels-meta {
+  color: #555;
+  margin: 0 0 1rem;
+}
+
+.pexels-meta code {
+  background: #f3f4f6;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+}
+
+.photo-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.photo-grid a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.photo-grid figure {
+  margin: 0;
+  background: #f3f4f6;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.photo-grid a:hover figure {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.photo-grid figcaption {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: #4b5563;
+}

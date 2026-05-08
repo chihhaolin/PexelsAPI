@@ -1,0 +1,39 @@
+<% content_for :title, "Pexels Photo Widget" %>
+
+<main class="pexels-widget">
+  <h1>Pexels Photo Widget</h1>
+  <p class="pexels-tagline">
+    Enter the ID of a public Pexels collection and we'll show you what's inside.
+  </p>
+
+  <%= form_with url: root_path, method: :get, local: true, class: "pexels-form" do |f| %>
+    <%= f.label :collection_id, "Collection ID" %>
+    <%= f.text_field :collection_id,
+                     value: @collection_id,
+                     placeholder: "e.g. abcd123",
+                     autofocus: @collection_id.blank? %>
+    <%= f.submit "Show photos" %>
+  <% end %>
+
+  <% if @error %>
+    <p class="pexels-error" role="alert"><%= @error %></p>
+  <% elsif @photos&.any? %>
+    <p class="pexels-meta"><%= pluralize(@photos.size, "photo") %> in collection <code><%= @collection_id %></code>.</p>
+    <ul class="photo-grid">
+      <% @photos.each do |photo| %>
+        <li>
+          <a href="<%= photo.pexels_url %>" target="_blank" rel="noopener">
+            <figure>
+              <img src="<%= photo.thumbnail_url %>"
+                   alt="<%= photo.alt %>"
+                   loading="lazy">
+              <figcaption>Photo by <%= photo.photographer %></figcaption>
+            </figure>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+  <% elsif @collection_id %>
+    <p class="pexels-empty">No photos in this collection yet.</p>
+  <% end %>
+</main>
